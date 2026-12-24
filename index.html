@@ -48,9 +48,9 @@ code{display:block;font:12px/1.4 ui-monospace,monospace;word-break:break-all;bac
 #cap{flex:1;min-width:0;background:var(--sep);border-radius:22px;padding:11px 16px}
 #count{padding:0 18px 6px;font-size:12px;color:var(--mute)}#count.bad{color:var(--bad)}
 .shade{position:absolute;inset:0;z-index:6;background:#0007;display:grid;place-items:center;padding:20px}
-.dlg{width:100%;background:var(--top);border-radius:14px;padding:16px}
+.dlg{width:100%;max-height:calc(100dvh - 40px);overflow:auto;background:var(--top);border-radius:14px;padding:16px}
 textarea{width:100%;height:110px;margin:10px 0;padding:10px;border-radius:10px;background:var(--sep);resize:none}
-.dlg div{display:flex;justify-content:flex-end;gap:18px;color:var(--acc);font-weight:600}
+.dlg .btns{display:flex;justify-content:flex-end;gap:18px;color:var(--acc);font-weight:600}
 #toast{position:absolute;left:50%;bottom:76px;transform:translateX(-50%);z-index:7;background:#000c;color:#fff;border-radius:10px;padding:8px 14px;font-size:13px;width:max-content;max-width:90%}
 .modes{display:flex;gap:4px;margin:0 10px 6px;padding:3px;background:var(--sep);border-radius:20px}
 .modes button{flex:1;padding:6px;border-radius:18px}.modes [aria-pressed=true]{background:var(--top);color:var(--acc);font-weight:600}
@@ -74,7 +74,7 @@ textarea{width:100%;height:110px;margin:10px 0;padding:10px;border-radius:10px;b
 .cp{width:34px;height:34px;border-radius:50%;background:var(--in);color:var(--acc);display:grid;place-items:center;flex:none;box-shadow:0 1px 3px #0004}
 .cp svg{width:18px;height:18px}
 .row .msg{align-self:auto;width:min(260px,calc(100vw - 132px));-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-.node{width:34px;height:34px;border-radius:50%;color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;flex:none;text-transform:lowercase}
+.node{width:34px;height:34px;border-radius:50%;color:#fff;font-size:10px;font-weight:700;display:grid;place-items:center;flex:none;overflow:hidden}
 .msg code{-webkit-user-select:text;user-select:text}
 .veil{position:absolute;inset:0;z-index:8}
 #ctx{right:auto;top:0;left:0;min-width:200px;position:absolute}
@@ -90,6 +90,20 @@ textarea{width:100%;height:110px;margin:10px 0;padding:10px;border-radius:10px;b
 .cb{position:sticky;bottom:0;background:var(--top);margin-top:auto;padding:8px 10px 0}
 .cb .bar{padding:0}#count{padding:6px 8px 8px}
 .bar{padding:6px 10px}
+*{-webkit-tap-highlight-color:transparent}
+.cp:focus{outline:none}.cp:focus-visible{outline:2px solid var(--acc)}.cp:active{background:var(--sep)}
+.sz.over{color:var(--bad);font-weight:700}
+#helpText{margin-top:4px}#helpText h4{margin:14px 0 4px;font-size:15px}#helpText p{margin:0;font-size:14px;line-height:1.45;color:var(--ink)}
+.dlg .modes{margin:6px 0 0}.dlg .lbl{margin:12px 0 0;font-size:13px;color:var(--mute)}
+.menu button{display:flex;align-items:center;gap:14px}.menu svg{width:20px;height:20px;color:var(--mute);flex:none}#ctx .bad svg{color:var(--bad)}
+/* прозрачная карточка */
+.msg.tr{background:none;box-shadow:none;padding:0}
+.msg.tr .tail{width:max-content;min-width:90px;max-width:100%;margin-top:4px;padding:3px 4px 1px;border-radius:14px;background:var(--out);box-shadow:0 1px 2px #0003}
+.msg.in.tr .tail{background:var(--in)}
+.row.me .msg.tr .tail{margin-left:auto}
+.bgs{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.bgs button{width:36px;height:36px;border-radius:50%;box-shadow:inset 0 0 0 1px #8886}
+.bgs [aria-pressed=true]{outline:3px solid var(--acc);outline-offset:2px}
 #ed>*{flex:none}
 #raw{max-height:34vh;overflow:auto;margin:0 10px 8px;padding:8px 10px;font-size:13px;user-select:text;-webkit-user-select:text}
 @media(max-width:380px){.ib{width:36px;height:36px}.brand{font-size:17px}}
@@ -101,7 +115,7 @@ textarea{width:100%;height:110px;margin:10px 0;padding:10px;border-radius:10px;b
 <nav class="tabs"><button id="tMine" data-i>Созданные</button><button id="tIn" data-i>Полученные</button></nav>
 <div id="chat"></div>
 <button class="fab float" id="open" aria-label="Нарисовать"><svg viewBox="0 0 24 24"><path d="M4 20l4-1L19 8l-3-3L5 16zM14 7l3 3"/></svg></button>
-<div class="menu" id="menu" hidden><button id="paste" data-i>Принять сообщение</button><button id="cfgb" data-i>Настройки</button><button id="rawall">Показать сырой код</button><button id="wipe" data-i>Очистить вкладку</button><button id="lang">English</button></div>
+<div class="menu" id="menu" hidden><button id="paste"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg><span data-i>Принять сообщение</span></button><button id="cfgb"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M14 4v6M6 14v6"/></svg><span data-i>Настройки</span></button><button id="rawall"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/></svg><span id="rawT">Показывать ссылки (строки)</span></button><button id="wipe"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg><span data-i>Очистить вкладку</span></button><button id="helpb"><svg viewBox="0 0 24 24"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM9.5 9.5a2.5 2.5 0 114 2c-.9.6-1.5 1-1.5 2M12 17h.01"/></svg><span data-i>Справка</span></button></div>
 <div class="veil" id="ctxV" hidden><div class="menu" id="ctx"></div></div>
 <section id="ed" hidden>
 <div class="bar"><button class="ib" id="close" aria-label="Назад"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><b class="who" id="edT">Новая картинка</b><button class="ib" id="rawed" aria-label="Код"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></button></div>
@@ -114,6 +128,7 @@ textarea{width:100%;height:110px;margin:10px 0;padding:10px;border-radius:10px;b
 <button class="ib" id="era" aria-label="Ластик" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M8 20l-5-5L14 4l7 7-9 9zM8 10l7 7M12 20h9"/></svg></button>
 <button class="ib" id="undo" aria-label="Отменить"><svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5M4 9h10a6 6 0 010 12h-3"/></svg></button>
 <button class="ib" id="inv" aria-label="Инвертировать"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 100 18zM12 3a9 9 0 010 18"/></svg></button>
+<button class="ib" id="trn" aria-label="Прозрачный фон" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 4h8v8H4zM12 12h8v8h-8z"/></svg></button>
 <button class="ib" id="clr" aria-label="Очистить"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button>
 </div>
 <div class="bar sl"><input id="size" type="range" min="1" max="5" value="1" aria-label="Толщина"><span class="dotbox"><span id="dot"></span></span></div>
@@ -126,7 +141,10 @@ textarea{width:100%;height:110px;margin:10px 0;padding:10px;border-radius:10px;b
 <div class="shade" id="dlgS" hidden><div class="dlg"><b data-i>Настройки</b>
 <label><span data-i>Короткое имя ноды отправителя</span><input type="text" id="sNode" maxlength="4" autocapitalize="off" autocomplete="off"></label>
 <label class="chk"><input type="checkbox" id="sLink"><span data-i>Отправлять ссылкой</span></label>
+<div class="lbl"><span data-i>Фон чата</span></div><div class="bgs" id="bgs"></div>
+<div class="lbl"><span data-i>Язык</span></div><div class="modes" id="langSeg"><button id="lRu">Русский</button><button id="lEn">English</button></div>
 <div class="btns"><button id="sNo" data-i>Отмена</button><button id="sOk" data-i>Сохранить</button></div></div></div>
+<div class="shade" id="dlgH" hidden><div class="dlg"><b data-i>Справка</b><div id="helpText"></div><div class="btns"><button id="hOk" data-i>Закрыть</button></div></div></div>
 <div id="toast" role="status" hidden></div>
 </div>
 <script>
@@ -140,9 +158,11 @@ const APP_URL='';
 const SHORT_LINK=false;
 const T=1296,$=id=>document.getElementById(id),bytes=s=>new TextEncoder().encode(s).length;
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e}
-let gray=false,N=36,col=0,pen=1,other=new Array(784).fill(0),px=new Array(T).fill(0),ink=1,paint=1,size=1,last=null,hist=[],rawAll=false,timer,tab='mine',editId=null,msgs=[],
-cfg={node:Math.random().toString(16).slice(2,6),url:'',link:false,en:false};
+const ico=d=>'<svg viewBox="0 0 24 24"><path d="'+d+'"/></svg>';
+let gray=0,tr=false,N=36,col=0,pen=1,other=new Array(784).fill(0),px=new Array(T).fill(0),ink=1,paint=1,size=1,last=null,hist=[],rawAll=false,timer,tab='mine',editId=null,msgs=[],
+cfg={node:Math.random().toString(16).slice(2,6),url:'',link:true,bg:0,en:!/^(ru|uk|be)/i.test(navigator.language||'ru')};
 try{Object.assign(cfg,JSON.parse(localStorage.getItem('mp-cfg')||'{}'));msgs=JSON.parse(localStorage.getItem('mp-msgs')||'[]')}catch(e){}
+if(cfg.v!==2){cfg.link=true;cfg.v=2}
 const store=()=>{try{localStorage.setItem('mp-cfg',JSON.stringify(cfg));localStorage.setItem('mp-msgs',JSON.stringify(msgs))}catch(e){}};
 const g=$('c').getContext('2d');
 // 94 печатных ASCII-символа (без пробела): каждый = 1 байт, около 6,55 бита
@@ -151,23 +171,23 @@ function fromText(s){let n=0n;for(const ch of s){const v=ch.charCodeAt(0)-33;if(
 // Сжатие: цвет первой серии, затем длины одноцветных серий (код Элиаса)
 function rle(){let out=''+px[0],run=1;for(let i=1;i<=T;i++){if(i<T&&px[i]===px[i-1])run++;else{const b=run.toString(2);out+='0'.repeat(b.length-1)+b;run=1}}return out}
 function encode36(){
-  const raw='{'+toText(px.join('')).padStart(198,'!')+'}';
-  const packed='~'+toText('1'+rle())+'}';   // ведущая 1 сохраняет нули в начале
-  return packed.length<raw.length?packed:raw;
+  let best='{'+toText((tr?'1':'')+px.join('')).padStart(198,'!')+'}';
+  for(const [h,a] of [['~',px],['@',resid(px,36,2)]]){const c=h+toText('1'+rleBits(a,2)+(tr?'1':''))+'}';if(c.length<best.length)best=c}
+  return best;
 }
 function decode(code){
   code=code.trim();
   const head=code[0],body=code.slice(1,-1);
-  if(!'{~'.includes(head)||code.slice(-1)!=='}'||!body)throw 'Нет метки начала или конца. Скопируйте сообщение целиком.';
+  if(!'{~@'.includes(head)||code.slice(-1)!=='}'||!body)throw 'Нет метки начала или конца. Скопируйте сообщение целиком.';
   if(code.length>200)throw 'Код длиннее 200 символов.';
   let bits=fromText(body);
   if(head==='{'){
-    if(body.length!==198||bits.length>T)throw 'Код повреждён или обрезан.';
-    return [...bits.padStart(T,'0')].map(Number);
+    if(body.length!==198||bits.length>T+1)throw 'Код повреждён или обрезан.';
+    const o=[...bits.slice(-T).padStart(T,'0')].map(Number);o.tr=bits.length>T;return o;
   }
   bits=bits.slice(1);
   let c=Number(bits[0]),i=1;const out=[];
-  while(i<bits.length){
+  while(i<bits.length&&out.length<T){
     let z=0;while(bits[i+z]==='0')z++;
     const run=parseInt(bits.substr(i+z,z+1),2);i+=2*z+1;
     if(!run||i>bits.length||out.length+run>T)throw 'Код повреждён.';
@@ -175,36 +195,45 @@ function decode(code){
     c^=1;
   }
   if(out.length!==T)throw 'Код повреждён или обрезан.';
+  const rest=bits.length-i;
+  if(rest===1&&bits[i]==='1')out.tr=true;else if(rest)throw 'Код повреждён.';
+  if(head==='@')for(let k=36;k<T;k++)out[k]^=out[k-36];
   return out;
 }
 const P=['#e53935','#d81b60','#8e24aa','#5e35b1','#3949ab','#1e88e5','#00acc1','#00897b','#43a047','#7cb342','#fdd835','#ffb300','#fb8c00','#f4511e','#6d4c41','#9e9e9e'];
-const hex=(v,c,gr)=>v===0?'#fff':v===1?(gr?'#8a8a8a':'#000'):P[c];
+const BASE=['#000','#8a8a8a','#8b5a2b'],hex=(v,c,gr)=>v===0?'#fff':v===1?BASE[gr|0]:P[c];
 // Серый основной цвет отмечается другим первым символом, длина не растёт
-const GR={'{':'[','~':'-','|':']','^':'*'};
-function read(code){const k=Object.keys(GR).find(h=>GR[h]===code[0]),r=unpack(k?k+code.slice(1):code);r.gr=!!k;return r}
+const GR={'{':'[','~':'-','|':']','^':'*','@':':','$':';'},BR={'{':'(','~':')','|':'<','^':'>','@':',','$':'.'},HM=[null,GR,BR];
+function read(code){let b=0,c0=code;for(const i of [1,2]){const k=Object.keys(HM[i]).find(h=>HM[i][h]===code[0]);if(k){b=i;c0=k+code.slice(1)}}const r=unpack(c0);r.gr=b;return r}
 // 28×28, три цвета: 4 бита на номер цвета и троичное число из 784 клеток
 const gamma=n=>{const b=n.toString(2);return '0'.repeat(b.length-1)+b};
+// Остаток относительно клетки выше: вертикальные линии превращаются в нули
+const resid=(a,w,k)=>a.map((v,i)=>(v-(i>=w?a[i-w]:0)+k)%k);
+function rleBits(a,k){
+  let out=a[0].toString(2).padStart(k===2?1:2,'0'),run=1;
+  for(let i=1;i<=a.length;i++){
+    if(i<a.length&&a[i]===a[i-1]){run++;continue}
+    out+=gamma(run);run=1;
+    if(i<a.length&&k===3)out+=(a[i]-a[i-1]+3)%3-1;
+  }
+  return out;
+}
 function encode(){
   if(N===36)return encode36();
   let v=0n;for(const c of px)v=v*3n+BigInt(c);
-  const raw='|'+toText((v*16n+BigInt(col)).toString(2)).padStart(191,'!')+'}';
-  let bits='1'+col.toString(2).padStart(4,'0')+px[0].toString(2).padStart(2,'0'),run=1;
-  for(let i=1;i<=784;i++){
-    if(i<784&&px[i]===px[i-1]){run++;continue}
-    bits+=gamma(run);run=1;
-    if(i<784)bits+=(px[i]-px[i-1]+3)%3-1;
-  }
-  const packed='^'+toText(bits)+'}';
-  return packed.length<raw.length?packed:raw;
+  const raw='|'+toText((v*16n+BigInt(col)+(tr?(1n<<1247n):0n)).toString(2)).padStart(191,'!')+'}';
+  let best=raw;
+  for(const [h,a] of [['^',px],['$',resid(px,28,3)]]){const c=h+toText('1'+col.toString(2).padStart(4,'0')+rleBits(a,3)+(tr?'1':''))+'}';if(c.length<best.length)best=c}
+  return best;
 }
 function unpack(code){
   const head=code[0],body=code.slice(1,-1),bad='Код повреждён или обрезан.';
-  if(head!=='|'&&head!=='^')return {p:decode(code),n:36,c:0};
+  if(head!=='|'&&head!=='^'&&head!=='$'){const p=decode(code);return {p,n:36,c:0,tr:!!p.tr}}
   if(code.slice(-1)!=='}'||!body||code.length>200)throw bad;
-  let bits=fromText(body),p=[],c;
+  let bits=fromText(body),p=[],c,tf=false;
   if(head==='|'){
     if(body.length!==191)throw bad;
-    let v=BigInt('0b'+bits);c=Number(v%16n);v/=16n;
+    let v=BigInt('0b'+bits);tf=((v>>1247n)&1n)===1n;v&=(1n<<1247n)-1n;c=Number(v%16n);v/=16n;
     for(let i=0;i<784;i++){p.unshift(Number(v%3n));v/=3n}
     if(v)throw bad;
   }else{
@@ -217,20 +246,21 @@ function unpack(code){
       for(let k=0;k<run;k++)p.push(t);
       if(p.length<784)t=(t+1+Number(bits[i++]))%3;
     }
-    if(i!==bits.length)throw bad;
+    const rest=bits.length-i;if(rest===1&&bits[i]==='1')tf=true;else if(rest)throw bad;
+    if(head==='$')for(let k=28;k<784;k++)p[k]=(p[k]+p[k-28])%3;
   }
-  return {p,n:28,c};
+  return {p,n:28,c,tr:tf};
 }
 
 // Ссылочный формат: код в алфавите A-Za-z0-9-._~ (безопасен для URL), метка режима одной буквой
-const A66='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-._~',HD='{~|^[-]*';
+const A66='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-._~',HD='{~|^[-]*()<>@$:;,.';
 function toLink(code){
   let n=1n,s='';for(const ch of code.slice(1,-1))n=n*94n+BigInt(ch.charCodeAt(0)-33);
   while(n){s=A66[Number(n%66n)]+s;n/=66n}
-  return 'abcdefgh'[HD.indexOf(code[0])]+s;
+  return 'abcdefghijklmnopqr'[HD.indexOf(code[0])]+s;
 }
 function fromLink(s){
-  const h=HD['abcdefgh'.indexOf(s[0])];let n=0n,b='';
+  const h=HD['abcdefghijklmnopqr'.indexOf(s[0])];let n=0n,b='';
   if(!h)throw 'Код повреждён.';
   for(const ch of s.slice(1)){const v=A66.indexOf(ch);if(v<0)throw 'Код повреждён.';n=n*66n+BigInt(v)}
   while(n>1n){b=String.fromCharCode(33+Number(n%94n))+b;n/=94n}
@@ -251,7 +281,7 @@ function wire(code,cap,node){
 function parseIncoming(text){
   text=text.trim();const sp=text.search(/\s/),tok=sp<0?text:text.slice(0,sp);
   let code=tok,node='',cap=sp<0?'':text.slice(sp+1).trim();
-  if(/^https?:\/\//i.test(tok)||tok.includes('?m=')){
+  if(!(HD.includes(tok[0])&&tok.endsWith('}'))&&(/^https?:\/\//i.test(tok)||tok.includes('?m='))){
     const q=new URLSearchParams(tok.slice(tok.indexOf('?')+1).split('#')[0]),m=q.get('m');
     if(!m)throw 'Не удалось прочитать сообщение';
     code=fromLink(m);node=(q.get('n')||'').replace(/[^A-Za-z0-9]/g,'').slice(0,4);
@@ -259,10 +289,11 @@ function parseIncoming(text){
   }
   read(code);return {code,cap,node};
 }
-const curCode=()=>{const e=encode();return gray?GR[e[0]]+e.slice(1):e};
+const curCode=()=>{const e=encode();return gray?HM[gray][e[0]]+e.slice(1):e};
 function draw(){
   const S=N===36?20:25,W=N*S+1;if($('c').width!==W)$('c').width=$('c').height=W;
   g.fillStyle='#fff';g.fillRect(0,0,W,W);
+  if(tr){g.fillStyle='#e3e8ec';for(let i=0;i<N*N;i++)if((i%N+Math.floor(i/N))%2)g.fillRect(i%N*S,Math.floor(i/N)*S,S,S)}
   px.forEach((v,i)=>{if(v){g.fillStyle=hex(v,col,gray);g.fillRect(i%N*S,Math.floor(i/N)*S,S,S)}});
   g.fillStyle='#d5dbe0';for(let i=0;i<=N;i++){g.fillRect(i*S,0,1,W);g.fillRect(0,i*S,W,1)}
 }
@@ -272,7 +303,7 @@ function show(){
   let msg;
   if(base>200)msg=t('Картинка со ссылкой не помещается в 200 байт. Упростите рисунок или отключите ссылку в настройках');
   else if(cap&&left<0)msg=en?'Caption is '+-left+' bytes too long':'Подпись длиннее на '+-left+' байт';
-  else{const r=cap?left:avail;msg=en?r+' bytes free: about '+Math.floor(r/kl)+' Latin or '+Math.floor(r/2/kl)+' Cyrillic letters':'Свободно '+r+' байт: около '+Math.floor(r/2/kl)+' букв на кириллице'}
+  else{const r=Math.max(0,cap?left:avail);msg=en?r+' bytes free (about '+Math.floor(r/kl)+' characters)':'Свободно '+r+' байт (около '+Math.floor(r/2/kl)+' символов на кириллице)'}
   const over=base>200||(!!cap&&left<0);
   $('count').textContent=msg;$('count').className=over?'bad':'';$('send').disabled=over;$('raw').textContent=full;
 }
@@ -289,13 +320,13 @@ function press(d,m){
 function bubble(m){
   const r=read(m.code),row=el('div','row'+(m.mine?' me':''));
   if(!m.mine){const a=el('span','node',m.node||'?');a.style.background=m.node?'hsl('+hue(m.node)+' 55% 42%)':'#8a99a6';row.append(a)}
-  const d=el('div','msg'+(m.mine?'':' in')),c=el('canvas');c.width=c.height=r.n;
-  const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,r.n,r.n);
+  const d=el('div','msg'+(m.mine?'':' in')+(r.tr?' tr':'')),c=el('canvas');c.width=c.height=r.n;
+  const x=c.getContext('2d');if(!r.tr){x.fillStyle='#fff';x.fillRect(0,0,r.n,r.n)}
   r.p.forEach((v,i)=>{if(v){x.fillStyle=hex(v,r.c,r.gr);x.fillRect(i%r.n,Math.floor(i/r.n),1,1)}});d.append(c);
-  if(m.cap)d.append(el('span','txt',m.cap));
+  const host=r.tr?el('div','tail'):d;if(r.tr)d.append(host);if(m.cap)host.append(el('span','txt',m.cap));
   const w=wire(m.code,m.cap,m.node),raw=el('code','',w);raw.hidden=!(rawAll||m.raw);
-  const meta=el('span','meta',bytes(w)+' '+t('Б')+' · '+time(m.ts)+' ');if(m.mine)meta.append(el('i','','✓'));
-  d.append(raw,meta);
+  const nb=bytes(w),meta=el('span','meta'),sz=el('span','sz'+(nb>200?' over':''),nb+' '+t('Б'));meta.append(sz,' · '+time(m.ts)+' ');if(m.mine)meta.append(el('i','','✓'));
+  host.append(raw,meta);
   const cb=el('button','cp');cb.innerHTML='<svg viewBox="0 0 24 24"><path d="M9 9h10v11H9zM5 15V4h10"/></svg>';cb.setAttribute('aria-label',t('Копировать'));cb.onclick=()=>copy(wire(m.code,m.cap,m.node));
   row.append(...(m.mine?[cb,d]:[d]));press(d,m);return row;
 }
@@ -307,15 +338,15 @@ function render(){
 function tabs(){$('tMine').setAttribute('aria-selected',tab==='mine');$('tIn').setAttribute('aria-selected',tab==='in');render()}
 function ctx(m,x,y){
   if(!$('ctxV').hidden)return;const box=$('ctx');box.textContent='';
-  [['Редактировать',()=>editMsg(m)],['Копировать',()=>copy(wire(m.code,m.cap,m.node))],[m.raw?'Скрыть код':'Показать код',()=>{m.raw=!m.raw;store();render()}],['Удалить',()=>{msgs=msgs.filter(q=>q!==m);store();render()},1]]
-  .forEach(([n,f,bad])=>{const b=el('button',bad?'bad':'',t(n));b.onclick=()=>{$('ctxV').hidden=true;f()};box.append(b)});
+  [['Редактировать',()=>editMsg(m),0,'M4 20l4-1L19 8l-3-3L5 16zM14 7l3 3'],['Копировать',()=>copy(wire(m.code,m.cap,m.node)),0,'M9 9h10v11H9zM5 15V4h10'],[m.raw?'Скрыть ссылку (строку)':'Показать ссылку (строку)',()=>{m.raw=!m.raw;store();render()},0,'M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1'],['Удалить',()=>{msgs=msgs.filter(q=>q!==m);store();render()},1,'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13']]
+  .forEach(([n,f,bad,pic])=>{const b=el('button',bad?'bad':'');b.innerHTML=ico(pic);b.append(el('span','',t(n)));b.onclick=()=>{$('ctxV').hidden=true;f()};box.append(b)});
   $('ctxV').hidden=false;const a=$('app').getBoundingClientRect();
   box.style.left=Math.max(8,Math.min(x-a.left,a.width-box.offsetWidth-8))+'px';box.style.top=Math.max(8,Math.min(y-a.top,a.height-box.offsetHeight-8))+'px';
   try{navigator.vibrate(15)}catch(e){}
 }
 $('ctxV').onclick=()=>$('ctxV').hidden=true;
 function editMsg(m){
-  const r=read(m.code);mode(r.n);hist=[];px=r.p.slice();gray=r.gr;if(r.n===28)col=r.c;pen=1;tool(1);
+  const r=read(m.code);mode(r.n);hist=[];px=r.p.slice();gray=r.gr;setTr(!!r.tr);if(r.n===28)col=r.c;pen=1;tool(1);
   $('cap').value=m.cap;editId=m.mine?m.id:null;swatches();editor(true);
 }
 function editor(on){
@@ -350,7 +381,7 @@ function swatches(){
   const add=(box,color,on,label,f)=>{const b=el('button');b.style.background=color;b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',label);b.onclick=()=>{f();tool(pen);swatches();draw();show()};box.append(b)};
   $('base').textContent='';$('pal').textContent='';$('pal').hidden=N===36;
   $('base').append(el('span','',t('Основной цвет')));
-  [['#000','Чёрный',false],['#8a8a8a','Серый',true]].forEach(([c,l,v])=>add($('base'),c,pen===1&&gray===v,t(l),()=>{pen=1;gray=v}));
+  [['#000','Чёрный',0],['#8a8a8a','Серый',1],['#8b5a2b','Коричневый',2]].forEach(([c,l,v])=>add($('base'),c,pen===1&&gray===v,t(l),()=>{pen=1;gray=v}));
   if(N===28){$('pal').append(el('span','',t('Второй цвет')));P.forEach((c,i)=>add($('pal'),c,pen===2&&col===i,c,()=>{pen=2;col=i}))}
 }
 function mode(n){
@@ -387,7 +418,7 @@ function importImage(img){
       // ровные серые области рисуем шашечным узором
       out[j]=black(cov,cx,cy)?1:mf[j]>=.6?(e>.33?((cx+cy)%2===0?1:0):e>.12?(cx%2===0&&cy%2===0?1:0):0):0;
     }
-    px=out;gray=false;
+    px=out;gray=0;
   }else{
     // 28×28: два главных цвета картинки, чёрный или серый основной и один второй, плюс белый
     const C=[[255,255,255],[0,0,0],...P.map(h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16)))],cellC=new Array(N*N).fill(0),cnt=new Array(C.length).fill(0),vs=[],cov=new Array(N*N).fill(0);
@@ -407,9 +438,9 @@ function importImage(img){
       cellC[cy*N+cx]=best;cnt[best]++;
     }
     const order=[...C.keys()].slice(1).filter(j=>cnt[j]>0).sort((p1,p2)=>cnt[p2]-cnt[p1]).slice(0,2);
-    let acc=0;gray=false;
+    let acc=0;gray=0;
     if(order.includes(1))acc=order.find(j=>j!==1)||0;
-    else if(order[0]===17){gray=true;acc=order[1]||0}
+    else if(order[0]===17){gray=1;acc=order[1]||0}
     else acc=order[0]||0;
     if(acc)col=acc-2;
     const baseC=gray?[138,138,138]:[0,0,0],dist=(u,w)=>u.reduce((s2,q,i)=>s2+(q-w[i])**2,0);
@@ -423,25 +454,37 @@ $('file').onchange=()=>{const f=$('file').files[0];if(!f)return;const r=new File
   img.onload=()=>importImage(img);img.onerror=()=>toast('Не удалось открыть изображение');
   r.onload=()=>img.src=r.result;r.readAsDataURL(f);$('file').value=''};
 $('m36').onclick=()=>mode(36);$('m28').onclick=()=>mode(28);
-const D={'Скопирована ссылка':'Link copied','Скопирован код, режим ссылки выключен':'Code copied, link mode is off','Адрес для ссылки задаётся в коде приложения (APP_URL).':'The link address is set in the app code (APP_URL).','Ссылки недоступны: адрес приложения не задан':'Links are unavailable: the app address is not set','Созданные':'Created','Полученные':'Received','Принять сообщение':'Receive message','Настройки':'Settings','Очистить вкладку':'Clear tab','Принять':'Receive','Отмена':'Cancel','Сохранить':'Save','Короткое имя ноды отправителя':'Short name of the sender node','Отправлять ссылкой':'Send as a link','Адрес приложения':'App address',
+function setTr(v){tr=v;$('trn').setAttribute('aria-pressed',v)}
+$('trn').onclick=()=>{setTr(!tr);draw();show()};
+const D={'Фон чата':'Chat background','По теме':'Theme default','Мята':'Mint','Небо':'Sky','Закат':'Sunset','Лаванда':'Lavender','Светлый':'Light','Океан':'Ocean','Лес':'Forest','Ночь':'Night','Графит':'Graphite','Справка':'Help','Закрыть':'Close','Язык':'Language','Коричневый':'Brown','Скопирована ссылка':'Link copied','Скопирован код, режим ссылки выключен':'Code copied, link mode is off','Адрес для ссылки задаётся в коде приложения (APP_URL).':'The link address is set in the app code (APP_URL).','Ссылки недоступны: адрес приложения не задан':'Links are unavailable: the app address is not set','Созданные':'Created','Полученные':'Received','Принять сообщение':'Receive message','Настройки':'Settings','Очистить вкладку':'Clear tab','Принять':'Receive','Отмена':'Cancel','Сохранить':'Save','Короткое имя ноды отправителя':'Short name of the sender node','Отправлять ссылкой':'Send as a link','Адрес приложения':'App address',
 'Ссылка работает, только если файлы приложения лежат на вашем сайте. В адресе на claude.ai параметры не передаются.':'Links work only if the app files are hosted on your own site. Parameters are not passed on a claude.ai address.',
 '36×36 ч/б':'36×36 two-tone','28×28 с цветом':'28×28 with color','Основной цвет':'Base color','Второй цвет':'Second color','Чёрный':'Black','Серый':'Gray',
-'Вставьте код или ссылку из Meshtastic':'Paste a code or link from Meshtastic','Добавить подпись…':'Add a caption…','Показать сырой код':'Show raw code','Скрыть сырой код':'Hide raw code',
+'Вставьте код или ссылку из Meshtastic':'Paste a code or link from Meshtastic','Добавить подпись…':'Add a caption…','Показывать ссылки (строки)':'Show links (strings)','Скрывать ссылки (строки)':'Hide links (strings)',
 'Нажмите на карандаш, чтобы нарисовать картинку':'Tap the pencil to draw a picture','Здесь появятся полученные картинки. Откройте ссылку или нажмите ⋮ → «Принять сообщение»':'Received pictures will appear here. Open a link or tap ⋮ → “Receive message”',
-'Редактировать':'Edit','Копировать':'Copy','Показать код':'Show code','Скрыть код':'Hide code','Удалить':'Delete','Редактирование':'Editing','Новая картинка':'New picture','Б':'B',
+'Редактировать':'Edit','Копировать':'Copy','Показать ссылку (строку)':'Show link (string)','Скрыть ссылку (строку)':'Hide link (string)','Удалить':'Delete','Редактирование':'Editing','Новая картинка':'New picture','Б':'B',
 'Картинка со ссылкой не помещается в 200 байт. Упростите рисунок или отключите ссылку в настройках':'The picture with the link does not fit in 200 bytes. Simplify it or turn the link off in settings',
 'Скопировано, вставьте в Meshtastic':'Copied, paste it into Meshtastic','Не скопировалось. Откройте сырой код в меню сообщения и выделите его':'Copy failed. Open the raw code in the message menu and select it',
 'Не удалось прочитать сообщение':'Could not read the message','Не удалось открыть изображение':'Could not open the image','Принято':'Received','Уже есть в списке':'Already in the list','Укажите адрес приложения':'Enter the app address','Сохранено':'Saved',
 'Нет метки начала или конца. Скопируйте сообщение целиком.':'Start or end mark is missing. Copy the whole message.','Код длиннее 200 символов.':'The code is longer than 200 characters.','Код повреждён или обрезан.':'The code is damaged or cut off.','Код повреждён.':'The code is damaged.','В коде есть посторонний символ.':'The code has an unexpected character.'};
 function t(s){return cfg.en&&D[s]||s}
+const HELP=[["Поле и биты", "36×36 чёрно-белая: 1296 клеток × 1 бит = 162 байта. 28×28 с цветом: 784 клетки по 3 состояния (белый, основной, второй), это 784·log₂3 ≈ 1243 бита, плюс 4 бита на номер второго цвета из 16. Всего около 1247 бит.", "Grid and bits", "36×36 two-tone: 1296 cells × 1 bit = 162 bytes. 28×28 with color: 784 cells with 3 states each (white, base, second), that is 784·log₂3 ≈ 1243 bits, plus 4 bits for the second color index out of 16. About 1247 bits in total."], ["Биты в текст", "Meshtastic передаёт текст, поэтому биты записываются печатными ASCII-символами без пробела (коды 33–126). Их 94, и один символ несёт log₂94 ≈ 6,55 бита. Весь рисунок считается одним большим числом, оно переводится в систему счисления с основанием 94, каждая цифра становится символом. 1296 бит дают 198 символов, 1247 бит дают 191 символ. Base64 дал бы 216 символов и не поместился бы.", "Bits to text", "Meshtastic carries text, so the bits are written as printable ASCII characters without the space (codes 33–126). There are 94 of them, and one character carries log₂94 ≈ 6.55 bits. The whole picture is treated as one big number, converted to base 94, and each digit becomes a character. 1296 bits give 198 characters, 1247 bits give 191 characters. Base64 would need 216 characters and would not fit."], ["Рамка сообщения", "Первый символ — метка режима: размер (36 или 28), способ записи (прямой, сжатый, сжатый с разностью) и основной цвет (чёрный, серый, коричневый). Последний символ — «}». Прямая запись 36×36 занимает 198+2 = 200 байт, 28×28 занимает 191+2 = 193 байта. Остаток до 200 байт отдаётся подписи.", "Message frame", "The first character is the mode mark: size (36 or 28), storage method (direct, compressed, compressed with differences) and base color (black, gray, brown). The last character is “}”. Direct 36×36 takes 198+2 = 200 bytes, 28×28 takes 191+2 = 193 bytes. Whatever is left up to 200 bytes goes to the caption."], ["Сжатие", "Рисунок читается по строкам. Вместо клеток хранятся серии одного цвета: цвет первой серии, затем длины серий кодом Элиаса-гамма (длина n занимает 2·⌊log₂n⌋+1 бит). В режиме с тремя цветами после серии добавляется 1 бит: какой из двух других цветов идёт следующим. Перед данными ставится единичный бит, чтобы не потерялись нули в начале. Режим с разностью сначала заменяет каждую клетку её отличием от клетки выше, и ровные вертикальные линии превращаются в длинные нулевые серии. Приложение пробует прямую запись и обе сжатые и берёт самую короткую.", "Compression", "The picture is read row by row. Instead of cells the app stores runs of one color: the color of the first run, then run lengths in Elias gamma code (length n takes 2·⌊log₂n⌋+1 bits). In 3-color mode each run is followed by 1 bit saying which of the other two colors comes next. A leading 1 bit is added so leading zeros are not lost. The difference mode first replaces each cell with its difference from the cell above, so straight vertical lines become long runs of zeros. The app tries the direct form and both compressed forms and keeps the shortest."], ["Прозрачный фон", "Флаг прозрачности (белые клетки не рисуются) стоит 1 бит: в прямой записи это старший бит числа, в сжатой это один бит в конце потока. Размер холста от него не меняется.", "Transparent background", "The transparency flag (white cells are not drawn) costs 1 bit: in direct form it is the top bit of the number, in compressed form it is one extra bit at the end. The canvas size does not change."], ["Ссылка", "Символы { | % & # ломают адрес, поэтому для ссылки код пересчитывается в алфавит A–Z a–z 0–9 - . _ ~ (66 символов, 6,04 бита): число переводится из основания 94 в основание 66, метка режима становится буквой. Получается адрес/?m=КОД&n=ИМЯ&c=ПОДПИСЬ. Подпись это UTF-8 в base64url. Такая запись примерно на 8% длиннее и начинается с адреса (20–30 байт), поэтому в режиме ссылки полная картинка 36×36 не помещается, а сжатая обычно помещается.", "Link", "Characters such as { | % & # break a URL, so for a link the code is recomputed in the alphabet A–Z a–z 0–9 - . _ ~ (66 characters, 6.04 bits): the number is converted from base 94 to base 66 and the mode mark becomes a letter. The result is address/?m=CODE&n=NAME&c=CAPTION. The caption is UTF-8 in base64url. This form is about 8% longer and starts with the address (20–30 bytes), so in link mode a full 36×36 picture does not fit, while a compressed one usually does."], ["Приём", "При открытии ссылки приложение читает параметр m, переводит текст обратно (основание 66, затем 94, затем биты), восстанавливает клетки и добавляет сообщение во «Полученные» с кружком имени ноды. Лимит 200 байт считается по длине всего текста в UTF-8: кириллица занимает 2 байта на букву, а подпись внутри ссылки около 2,7.", "Receiving", "When a link is opened the app reads the m parameter, converts the text back (base 66, then 94, then bits), restores the cells and adds the message to Received with the node name circle. The 200-byte limit is measured on the whole text in UTF-8: Cyrillic takes 2 bytes per letter, and a caption inside a link takes about 2.7."]];
+function fillHelp(){$('helpText').textContent='';HELP.forEach(([rt,rb,et,eb])=>$('helpText').append(el('h4','',cfg.en?et:rt),el('p','',cfg.en?eb:rb)))}
+const BGS=[['По теме',null],['Мята','linear-gradient(160deg,#cfe3b4,#a9d0bb 55%,#d8dfa8)'],['Небо','linear-gradient(160deg,#c9e6ff,#8fc1f2 60%,#b9d8ff)'],['Закат','linear-gradient(160deg,#ffd9a8,#f7a8b8 55%,#c9a0dc)'],['Лаванда','linear-gradient(160deg,#e3d7ff,#c3b1f0 60%,#f0d4f7)'],['Светлый','#eef2f5'],['Океан','linear-gradient(160deg,#0f4c75,#1b6ca8 55%,#3282b8)'],['Лес','linear-gradient(160deg,#16352b,#1f5a45 60%,#2c7a5c)'],['Ночь','linear-gradient(160deg,#0e1621,#1b2a41 60%,#324a5f)'],['Графит','linear-gradient(160deg,#2b2f36,#3b414b)']];
+function applyBg(){const v=(BGS[cfg.bg|0]||[])[1],r=document.documentElement.style;if(v)r.setProperty('--wall',v);else r.removeProperty('--wall')}
+function bgSw(){
+  const box=$('bgs');box.textContent='';
+  BGS.forEach(([n,v],i)=>{const b=el('button');b.style.background=v||'linear-gradient(135deg,#cfe3b4 50%,#17212b 50%)';b.title=t(n);b.setAttribute('aria-label',t(n));
+    b.setAttribute('aria-pressed',(cfg.bg|0)===i);b.onclick=()=>{cfg.bg=i;store();applyBg();bgSw()};box.append(b)});
+}
 function lang(){
   document.querySelectorAll('[data-i]').forEach(e=>{e.dataset.r||=e.textContent;e.textContent=t(e.dataset.r)});
   document.querySelectorAll('[data-p]').forEach(e=>{e.dataset.r||=e.placeholder;e.placeholder=t(e.dataset.r)});
-  $('rawall').textContent=t(rawAll?'Скрыть сырой код':'Показать сырой код');
-  $('lang').textContent=cfg.en?'Русский':'English';document.documentElement.lang=cfg.en?'en':'ru';
-  swatches();show();render();
+  $('rawT').textContent=t(rawAll?'Скрывать ссылки (строки)':'Показывать ссылки (строки)');
+  $('lRu').setAttribute('aria-pressed',!cfg.en);$('lEn').setAttribute('aria-pressed',cfg.en);document.documentElement.lang=cfg.en?'en':'ru';fillHelp();
+  swatches();show();render();bgSw();
 }
-$('lang').onclick=()=>{cfg.en=!cfg.en;store();$('menu').hidden=true;lang()};
+$('lRu').onclick=()=>{cfg.en=false;store();lang()};$('lEn').onclick=()=>{cfg.en=true;store();lang()};
+$('helpb').onclick=()=>{$('menu').hidden=true;$('dlgH').hidden=false};$('hOk').onclick=()=>$('dlgH').hidden=true;
 $('open').onclick=()=>{editId=null;editor(true)};
 $('close').onclick=()=>editor(false);
 $('rawed').onclick=()=>$('raw').hidden=!$('raw').hidden;
@@ -454,7 +497,7 @@ $('send').onclick=()=>{
 $('more').onclick=()=>$('menu').hidden=!$('menu').hidden;
 $('chat').onclick=()=>$('menu').hidden=true;
 $('tMine').onclick=()=>{tab='mine';tabs()};$('tIn').onclick=()=>{tab='in';tabs()};
-$('rawall').onclick=()=>{rawAll=!rawAll;$('rawall').textContent=t(rawAll?'Скрыть сырой код':'Показать сырой код');$('menu').hidden=true;render()};
+$('rawall').onclick=()=>{rawAll=!rawAll;$('rawT').textContent=t(rawAll?'Скрывать ссылки (строки)':'Показывать ссылки (строки)');$('menu').hidden=true;render()};
 $('wipe').onclick=()=>{msgs=msgs.filter(m=>m.mine!==(tab==='mine'));store();$('menu').hidden=true;render()};
 $('paste').onclick=()=>{$('menu').hidden=true;$('dlg').hidden=false;$('in').focus()};
 $('no').onclick=()=>$('dlg').hidden=true;
@@ -465,7 +508,7 @@ $('sOk').onclick=()=>{
   if($('sLink').checked&&!appUrl())return toast('Ссылки недоступны: адрес приложения не задан');
   cfg.node=$('sNode').value.replace(/[^A-Za-z0-9]/g,'').slice(0,4);cfg.link=$('sLink').checked;store();$('dlgS').hidden=true;show();render();toast('Сохранено');
 };
-slider();mode(36);lang();tabs();
+slider();mode(36);applyBg();lang();tabs();
 try{if(/[?&]m=/.test(location.search)){addIn(parseIncoming(location.href));history.replaceState(null,'',location.pathname)}}catch(e){}
 try{if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 </script>
